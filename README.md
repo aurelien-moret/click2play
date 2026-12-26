@@ -85,7 +85,7 @@ La couverture est mesurée par Kover (le code généré par Room est exclu).
 
 - Kotlin, style ktlint **Android Studio** (`ktlint_code_style = android_studio`), commun aux projets Apps-505 ; règles de formatage dans `.editorconfig`, d'analyse dans `config/detekt/detekt.yml` et `detekt-compose.yml`. Ces fichiers sont des copies de la [référence commune](https://github.com/Apps-505/standards#fichiers-communs), vérifiées par la CI.
 - Identifiants et noms de fichiers en anglais ; documentation (KDoc, docs) en français.
-- Découpage des fichiers et des fonctions : [règles communes](https://github.com/Apps-505/standards/blob/main/regles/code.md#découpage). Suffixes `ViewModel`, `Screen`/`Route`, `Repository`, `Dao`, `Entity`.
+- Découpage des fichiers et des fonctions : [règles communes](https://github.com/Apps-505/standards/blob/main/regles/code.md#découpage-et-noms), contrôlées par la CI. Suffixes `ViewModel`, `Screen`/`Route`, `Repository`, `Dao`, `Entity`.
 - Toute modification du schéma Room incrémente la version de la base et fournit une migration ; les schémas sont exportés dans `app/schemas/`, enregistrés par le workflow « Captures de référence » et vérifiés par la CI.
 - Chaînes d'interface uniquement dans `res/values` (anglais, par défaut) et `res/values-fr` (français).
 
