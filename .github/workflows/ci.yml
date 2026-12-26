@@ -50,6 +50,9 @@ jobs:
       # Hook, procédures, modèles, .editorconfig et detekt.yml identiques aux références du repo standards.
       - uses: Apps-505/standards/.github/actions/verifier-copies@main
 
+      # Noms et taille des fichiers : regles/code.md du repo standards, § 4.
+      - uses: Apps-505/standards/.github/actions/verifier-decoupage@main
+
       - name: Style et analyse statique (ktlint, detekt)
         run: ./gradlew ktlintCheck detekt
 
