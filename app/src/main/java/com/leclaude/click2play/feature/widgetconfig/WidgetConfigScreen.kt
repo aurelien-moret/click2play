@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -179,8 +180,12 @@ fun WidgetConfigScreen(
                         PlaylistItem(
                             position = index + 1,
                             clip = entry.clip,
-                            handleModifier = Modifier.draggableHandle(),
                             onRemove = { onRemoveEntry(entry.key) },
+                            dragHandle = {
+                                IconButton(modifier = Modifier.draggableHandle(), onClick = {}) {
+                                    Icon(Icons.Rounded.DragHandle, stringResource(R.string.action_reorder))
+                                }
+                            },
                         )
                     }
                 }

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -50,9 +49,9 @@ internal fun PlaylistHeader(isEmpty: Boolean, onAddFiles: () -> Unit) {
     }
 }
 
-/** Un son de la liste. [handleModifier] rend la poignée déplaçable. */
+/** Un son de la liste. [dragHandle] est la poignée qui le déplace. */
 @Composable
-internal fun PlaylistItem(position: Int, clip: AudioClip, handleModifier: Modifier, onRemove: () -> Unit) {
+internal fun PlaylistItem(position: Int, clip: AudioClip, onRemove: () -> Unit, dragHandle: @Composable () -> Unit) {
     ListItem(
         leadingContent = {
             Row(
@@ -69,9 +68,7 @@ internal fun PlaylistItem(position: Int, clip: AudioClip, handleModifier: Modifi
                 IconButton(onClick = onRemove) {
                     Icon(Icons.Rounded.Close, stringResource(R.string.action_remove))
                 }
-                IconButton(modifier = handleModifier, onClick = {}) {
-                    Icon(Icons.Rounded.DragHandle, stringResource(R.string.action_reorder))
-                }
+                dragHandle()
             }
         },
     ) {
